@@ -13,11 +13,18 @@ dependencies = [
     "faststream[rabbit]==0.7.0",
     "matplotlib>=3.11.2",
     "mlflow==3.16.1",
+    "opentelemetry-exporter-otlp-proto-http==1.45.0",
     "pandas>=3.0.6",
     "pydantic-settings>=2.15.0",
     "scikit-learn>=1.9.1",
     "sqlalchemy>=2.0.54",
     "uvicorn>=0.53.0",
+]
+
+[project.optional-dependencies]
+screenshot-agent = [
+    "openai>=3.58.0",
+    "pillow>=12.3.0",
 ]
 
 [build-system]
