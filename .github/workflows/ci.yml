@@ -29,7 +29,7 @@ jobs:
           enable-cache: true
 
       - name: Install dependencies
-        run: uv sync
+        run: uv sync --locked
 
       - name: Lint
         run: uv run ruff check .
@@ -38,7 +38,7 @@ jobs:
         run: uv run ruff format --check .
 
       - name: Run tests with coverage
-        run: uv run pytest -W error -m "not integration" --cov=issue_intelligence_platform --cov-report=term-missing
+        run: uv run --locked --extra screenshot-agent pytest -W error -m "not integration" --cov=issue_intelligence_platform --cov-report=term-missing
 
   rabbit-integration:
     runs-on: ubuntu-latest
@@ -60,7 +60,7 @@ jobs:
           enable-cache: true
 
       - name: Install dependencies
-        run: uv sync
+        run: uv sync --locked
 
       - name: RabbitMQ overflow and dead-letter integration tests
         run: uv run pytest -v -W error -m integration
