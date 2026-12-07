@@ -114,3 +114,95 @@ def test_invalid_tool_calls_do_not_save(tmp_path, calls):
         agent.run("Save the draft", report_dir=tmp_path)
 
     assert list(tmp_path.iterdir()) == []
+
+
+@pytest.mark.parametrize("fenced", [False, True])
+def test_similar_passes_only_matching_incidents_to_generator(fenced):
+    client = Mock()
+    create = client.chat.completions.create
+    evidence = json.dumps(
+        {
+            "http_status": 413,
+            "action": "Upload a file",
+            "visible_text": "HTTP 413: File too large",
+        }
+    )
+    if fenced:
+        evidence = f"```json\n{evidence}\n```"
+    create.side_effect = [
+        completion(content=evidence),
+        completion(content="INC-017 describes a file that was too large."),
+    ]
+    agent = agent_module.ScreenshotAgent(client, SCREENSHOT)
+
+    answer = agent.find_similar("What helped previously?")
+
+    assert "INC-017" in answer
+    assert "INC-022" not in answer
+    first, second = [call.kwargs for call in create.call_args_list]
+    assert first["messages"][-1]["content"][1]["image_url"]["url"] == SCREENSHOT
+    context = json.loads(second["messages"][-1]["content"])
+    assert context["question"] == "What helped previously?"
+    assert context["screenshot_evidence"]["http_status"] == 413
+    assert [row["id"] for row in context["retrieved_incidents"]] == ["INC-017"]
+    assert context["retrieved_incidents"][0]["resolution"]
+    assert "tools" not in second
+
+
+def test_similar_without_match_skips_answer_generation():
+    client = Mock()
+    create = client.chat.completions.create
+    create.return_value = completion(
+        content='{"http_status": 401, "action": "sign in", "visible_text": "Unauthorized"}'
+    )
+    agent = agent_module.ScreenshotAgent(client, SCREENSHOT)
+
+    assert agent.find_similar("Find a previous incident.") == agent_module.NO_INCIDENTS
+    create.assert_called_once()
+
+
+def test_similar_uses_word_matches_without_http_status():
+    client = Mock()
+    create = client.chat.completions.create
+    create.side_effect = [
+        completion(
+            content=json.dumps(
+                {
+                    "http_status": None,
+                    "action": "Attach a document",
+                    "visible_text": "Unsupported file format",
+                }
+            )
+        ),
+        completion(content="INC-046 describes an unsupported attachment."),
+    ]
+    agent = agent_module.ScreenshotAgent(client, SCREENSHOT)
+
+    assert "INC-046" in agent.find_similar("Find a previous incident.")
+    context = json.loads(create.call_args.kwargs["messages"][-1]["content"])
+    assert [row["id"] for row in context["retrieved_incidents"]] == ["INC-046"]
+
+
+@pytest.mark.parametrize("mode", ["flag", "command"])
+def test_similar_cli_supports_an_empty_catalog(tmp_path, monkeypatch, capsys, mode):
+    catalog = tmp_path / "empty.json"
+    catalog.write_text("[]", encoding="utf-8")
+    screenshot = tmp_path / "example.png"
+    Image.new("RGB", (4, 4), "white").save(screenshot)
+    argv = ["screenshot_agent", str(screenshot), "--incidents", str(catalog)]
+    if mode == "flag":
+        argv += ["--similar", "Find a previous incident."]
+    else:
+        commands = iter(["/similar", "/exit"])
+        monkeypatch.setattr("builtins.input", lambda _: next(commands))
+    monkeypatch.setattr("sys.argv", argv)
+    monkeypatch.setenv(agent_module.KEY_NAME, "test-key")
+    openai = Mock()
+    client = Mock()
+    openai.return_value.__enter__ = Mock(return_value=client)
+    openai.return_value.__exit__ = Mock(return_value=False)
+    monkeypatch.setattr(agent_module, "OpenAI", openai)
+
+    assert agent_module.main() == 0
+    assert agent_module.NO_INCIDENTS in capsys.readouterr().out
+    client.chat.completions.create.assert_not_called()

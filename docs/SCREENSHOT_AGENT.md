@@ -57,6 +57,38 @@ uv run --extra screenshot-agent python -m issue_intelligence_platform.screenshot
   первопричину, окружение и полный порядок действий. Для этого в отчёте
   есть раздел «Что уточнить».
 
+## Поиск похожих инцидентов (RAG)
+
+В интерактивном сеансе с демонстрационным скриншотом введи
+`/similar Был ли похожий инцидент и что тогда помогло?`. Для одного запроса
+можно использовать `--similar "Был ли похожий инцидент?"`.
+
+Первый вызов модели извлекает наблюдаемое действие, видимый текст и код HTTP.
+Агент локально ищет до трёх записей в синтетическом каталоге
+`src/issue_intelligence_platform/screenshot_incidents.json`. Совпадение кода
+HTTP имеет приоритет, а записи с явным другим кодом исключаются. Поиск по
+словам помогает, когда код не виден или в записи его нет. Во второй вызов
+попадают только признаки, исходный вопрос и найденные записи. Список
+найденных ID под ответом формирует сам агент.
+
+1. На скриншоте `bug-report-demo.png` виден HTTP 413. Ожидается источник
+   `INC-017` и объяснение, что в тестовом инциденте помогло уменьшение файла.
+   Размер и причину текущего сбоя нужно отдельно подтвердить.
+2. Для контрольного запуска укажи пустой каталог через `--incidents`.
+   Агент должен сообщить, что подходящих инцидентов нет.
+
+```powershell
+$emptyCatalog = New-TemporaryFile
+Set-Content -LiteralPath $emptyCatalog.FullName -Value '[]' -Encoding ascii
+try {
+    uv run --env-file .env --extra screenshot-agent python -m issue_intelligence_platform.screenshot_agent docs/assets/bug-report-demo.png --incidents $emptyCatalog.FullName --similar "Был ли похожий инцидент?"
+} finally {
+    Remove-Item -LiteralPath $emptyCatalog.FullName
+}
+```
+
+Команды обычного анализа и `/report` используют прежний сценарий.
+
 Чтобы проверить сценарии без ключа:
 
 ```powershell
