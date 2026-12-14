@@ -1,0 +1,8 @@
+{
+  "accepted": 20,
+  "http_503": 8,
+  "trace_503": "f9b035ce853fbef1327b2d4f4e1ee79d",
+  "queue_alert": "firing",
+  "dlq_alert": "firing",
+  "succeeded_after_resume": 20
+}

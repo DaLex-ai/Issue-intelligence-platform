@@ -1,0 +1,69 @@
+{
+  "recall_at_k": 0.8333333333333334,
+  "mrr_at_k": 0.7222222222222223,
+  "k": 3,
+  "cases": 6,
+  "rankings": [
+    [
+      "INC-017",
+      "INC-046"
+    ],
+    [
+      "INC-022",
+      "INC-046"
+    ],
+    [
+      "INC-017"
+    ],
+    [
+      "INC-022",
+      "INC-017",
+      "INC-046"
+    ],
+    [
+      "INC-017"
+    ],
+    [
+      "INC-031"
+    ]
+  ],
+  "lexical_baseline": {
+    "recall_at_k": 0.3333333333333333,
+    "mrr_at_k": 0.3333333333333333,
+    "rankings": [
+      [],
+      [],
+      [],
+      [],
+      [
+        "INC-017"
+      ],
+      [
+        "INC-031"
+      ]
+    ]
+  },
+  "expected": [
+    [
+      "INC-017"
+    ],
+    [
+      "INC-022"
+    ],
+    [
+      "INC-031"
+    ],
+    [
+      "INC-046"
+    ],
+    [
+      "INC-017"
+    ],
+    [
+      "INC-031"
+    ]
+  ],
+  "mean_latency_ms": 105.33551666109513,
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2@e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "catalog_version": "31e5de1efcd1241367c331bb898a2cb0892a020b07c410e179589ca35d53ec4b"
+}

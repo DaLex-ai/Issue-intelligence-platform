@@ -231,7 +231,7 @@ async def process_claim(payload, msg, current):
             try:
                 exhausted = await store.fail(
                     payload.task_id,
-                    str(exc),
+                    type(exc).__name__,
                     settings.worker_max_attempts,
                     attempt=claim.attempt,
                 )

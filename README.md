@@ -593,3 +593,9 @@ docker compose --profile observability up -d --build
 Grafana доступна на http://127.0.0.1:3001. Настройки профилей, сценарии запуска с чистыми тестовыми томами, фактические замеры, PromQL и проверка ошибок описаны в [руководстве по наблюдаемости](docs/OBSERVABILITY.md).
 
 Каждый новый запуск обучения регистрирует train и test как отдельные MLflow Dataset Inputs и сохраняет `data/split-manifest.json`. Манифест содержит источник, SHA-256 упорядоченных подготовленных данных, параметры разбиения и упорядоченные позиции строк обоих наборов. Хеш позволяет проверить, что для восстановления разбиения используется та же версия подготовленных данных.
+
+## New features and security
+
+- [Semantic RAG, TOON, idempotency, tracing and verification](docs/NEW_FEATURES.md)
+- [Security assessment, deployment limits, and next updates](docs/SECURITY.md)
+- [Local benchmark results](results/new_features/)

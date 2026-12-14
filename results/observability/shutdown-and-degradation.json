@@ -1,0 +1,44 @@
+{
+  "term_completed_during_shutdown": [
+    "be03a7a7-3e6b-5581-8039-67b1e505cb2a",
+    "afb2a949-3dba-5150-82e5-f0483eebfb8f"
+  ],
+  "batch_succeeded": 96,
+  "json_worker_stdout": true,
+  "telemetry_outage": {
+    "task_id": "f20c39bc-8992-442c-a911-8843a2224e97",
+    "status": "SUCCEEDED"
+  },
+  "no_observability_profile": {
+    "task_id": "02309de1-814b-4962-850a-2c5f19b8c957",
+    "status": "SUCCEEDED"
+  },
+  "indexed_labels_after_reload": [
+    "env",
+    "level",
+    "service"
+  ],
+  "restored_telemetry": {
+    "task_id": "d31434c3-3b3b-4550-b784-351c32994fa5",
+    "trace_id": "873e351ee80e6e8f97902eba8590690d",
+    "state": "SUCCEEDED",
+    "span_names": [
+      "POST /api/v1/tasks",
+      "inference",
+      "postgresql write result",
+      "rabbitmq process",
+      "rabbitmq publish"
+    ],
+    "process_attempts": 1,
+    "log_services": [
+      "app",
+      "worker"
+    ],
+    "queue_wait_seconds": [
+      0.005647046
+    ],
+    "durations_ms": {
+      "inference": 553.72
+    }
+  }
+}

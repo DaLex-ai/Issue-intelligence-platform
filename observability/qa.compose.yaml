@@ -19,6 +19,8 @@ services:
     ports: !reset []
   grafana:
     ports: !override ["127.0.0.1:13000:3000"]
+  otel-collector:
+    ports: !override ["127.0.0.1:14318:4318"]
   loki:
     ports: ["127.0.0.1:13100:3100"]
   tempo:
