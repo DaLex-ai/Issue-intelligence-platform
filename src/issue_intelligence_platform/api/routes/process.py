@@ -2,17 +2,19 @@
 
 import asyncio
 from math import ceil
-from uuid import UUID, uuid4
+from uuid import NAMESPACE_URL, UUID, uuid4, uuid5
 
+from asyncpg.exceptions import PostgresError
 from fastapi import APIRouter, HTTPException, Request, status
 from fastapi.responses import JSONResponse
+from sqlalchemy.exc import SQLAlchemyError
 
 from issue_intelligence_platform.core.config import settings
 from issue_intelligence_platform.db.database import session_factory
 from issue_intelligence_platform.pipeline.admission import submit
 from issue_intelligence_platform.pipeline.rabbit import PublishUncertain, QueueFull
 from issue_intelligence_platform.pipeline.schemas import TaskCreate
-from issue_intelligence_platform.pipeline.store import TaskStore
+from issue_intelligence_platform.pipeline.store import IdempotencyConflict, TaskStore
 
 router = APIRouter(tags=["tasks"])
 
@@ -46,24 +48,58 @@ store = TaskStore(session_factory)
 
 @router.post("/api/v1/tasks", status_code=status.HTTP_202_ACCEPTED)
 async def create_task(payload: TaskCreate, request: Request):
+    key = request.headers.get("Idempotency-Key")
+    if key is not None and (not key or len(key) > 128 or not key.isascii()):
+        raise HTTPException(status_code=400, detail="Invalid Idempotency-Key")
     # Fast shedding before touching SQL/AMQP also bounds HTTP publish futures.
     slots = request.app.state.admission_slots
     try:
         slots.get_nowait()
     except asyncio.QueueEmpty:
         return overloaded_response()
-    task_id = uuid4()
+    task_id = uuid5(NAMESPACE_URL, "iip:task:" + key) if key else uuid4()
+    request.state.task_id = str(task_id)
+    task_status = "PENDING"
     try:
         try:
-            await submit(
-                store,
-                request.app.state.publisher,
-                task_id,
-                payload.summary,
-                payload.description,
+            accepted = await asyncio.wait_for(
+                submit(
+                    store,
+                    request.app.state.publisher,
+                    task_id,
+                    payload.summary,
+                    payload.description,
+                ),
+                timeout=settings.api_operation_timeout_seconds,
             )
+            if accepted is False:
+                existing = await asyncio.wait_for(
+                    store.get(task_id), timeout=settings.api_operation_timeout_seconds
+                )
+                if existing:
+                    task_status = existing["status"]
+        except IdempotencyConflict as exc:
+            raise HTTPException(
+                status_code=409, detail="Idempotency key conflict"
+            ) from exc
         except (QueueFull, PublishUncertain):
-            return overloaded_response()
+            response = overloaded_response()
+            if key:
+                response.headers["Location"] = f"/api/v1/tasks/{task_id}"
+            return response
+        except (SQLAlchemyError, PostgresError, OSError, TimeoutError):
+            # A SQL commit may have succeeded even if its response was lost.
+            # Expose the stable ID so clients can check before submitting anew.
+            url = f"/api/v1/tasks/{task_id}"
+            return JSONResponse(
+                status_code=503,
+                headers={"Retry-After": str(retry_after_seconds()), "Location": url},
+                content={
+                    "detail": "Admission outcome unknown; check task status before retrying",
+                    "task_id": str(task_id),
+                    "status_url": url,
+                },
+            )
     finally:
         slots.put_nowait(None)
     return JSONResponse(
@@ -71,7 +107,7 @@ async def create_task(payload: TaskCreate, request: Request):
         headers={"Location": f"/api/v1/tasks/{task_id}"},
         content={
             "task_id": str(task_id),
-            "status": "PENDING",
+            "status": task_status,
             "status_url": f"/api/v1/tasks/{task_id}",
         },
     )
@@ -79,7 +115,16 @@ async def create_task(payload: TaskCreate, request: Request):
 
 @router.get("/api/v1/tasks/{task_id}")
 async def get_task(task_id: UUID):
-    record = await store.get(task_id)
+    try:
+        record = await asyncio.wait_for(
+            store.get(task_id), timeout=settings.api_operation_timeout_seconds
+        )
+    except (SQLAlchemyError, PostgresError, OSError, TimeoutError) as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="Task storage unavailable; retry status lookup",
+            headers={"Retry-After": str(retry_after_seconds())},
+        ) from exc
     if record is None:
         raise HTTPException(status_code=404, detail="Task not found")
     return record

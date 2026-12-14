@@ -1,0 +1,74 @@
+{
+  "tokenizer": "cl100k_base (proxy, not bonsai2 tokenizer)",
+  "live": false,
+  "cases": [
+    {
+      "case": "INC-017",
+      "format": "json",
+      "proxy_tokens": 436,
+      "utf8_bytes": 1972,
+      "encode_ms": 0.09010200010379776
+    },
+    {
+      "case": "INC-017",
+      "format": "toon",
+      "proxy_tokens": 403,
+      "utf8_bytes": 1763,
+      "encode_ms": 0.2818749999278225
+    },
+    {
+      "case": "INC-022",
+      "format": "json",
+      "proxy_tokens": 416,
+      "utf8_bytes": 1895,
+      "encode_ms": 0.10805999976582825
+    },
+    {
+      "case": "INC-022",
+      "format": "toon",
+      "proxy_tokens": 383,
+      "utf8_bytes": 1686,
+      "encode_ms": 0.3018799997516908
+    },
+    {
+      "case": "INC-031",
+      "format": "json",
+      "proxy_tokens": 425,
+      "utf8_bytes": 1915,
+      "encode_ms": 0.10102100000949576
+    },
+    {
+      "case": "INC-031",
+      "format": "toon",
+      "proxy_tokens": 392,
+      "utf8_bytes": 1706,
+      "encode_ms": 0.3047540000989102
+    },
+    {
+      "case": "INC-046",
+      "format": "json",
+      "proxy_tokens": 427,
+      "utf8_bytes": 1926,
+      "encode_ms": 0.12218299991218373
+    },
+    {
+      "case": "INC-046",
+      "format": "toon",
+      "proxy_tokens": 393,
+      "utf8_bytes": 1717,
+      "encode_ms": 0.2864420000696555
+    }
+  ],
+  "summary": {
+    "json": {
+      "proxy_tokens": 426,
+      "utf8_bytes": 1927,
+      "encode_ms": 0.10534149994782638
+    },
+    "toon": {
+      "proxy_tokens": 392.75,
+      "utf8_bytes": 1718,
+      "encode_ms": 0.29373774996201973
+    }
+  }
+}

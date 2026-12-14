@@ -12,12 +12,24 @@ dependencies = [
     "fastapi>=0.141.1",
     "faststream[rabbit]==0.7.0",
     "matplotlib>=3.11.2",
-    "mlflow==3.16.1",
+    "mlflow==3.18.0",
+    "opentelemetry-exporter-otlp-proto-http==1.45.2",
     "pandas>=3.0.6",
     "pydantic-settings>=2.15.0",
     "scikit-learn>=1.9.1",
     "sqlalchemy>=2.0.54",
     "uvicorn>=0.53.0",
+]
+
+[project.optional-dependencies]
+screenshot-agent = [
+    "openai>=3.58.0",
+    "pillow>=13.0.0",
+]
+semantic-rag = [
+    "filelock>=4.3.0",
+    "sentence-transformers>=6.3.0",
+    "tiktoken>=0.14.0",
 ]
 
 [build-system]
@@ -35,6 +47,10 @@ dev = [
     "testcontainers[rabbitmq]>=4.0.0",
     "ruff>=0.16.7",
 ]
+
+[tool.uv]
+# pre-commit currently depends on virtualenv, which requires filelock<4.
+conflicts = [[{ group = "dev" }, { extra = "semantic-rag" }]]
 
 [tool.ruff]
 target-version = "py311"
