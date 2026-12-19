@@ -1,0 +1,30 @@
+[
+  {
+    "id": "INC-017",
+    "http_status": 413,
+    "summary": "Загрузка файла отклонена по размеру",
+    "symptoms": "Upload failed. File too large. Payload Too Large. Request Entity Too Large. Загрузка файла превышает допустимый размер.",
+    "resolution": "В тестовом инциденте загрузка прошла после уменьшения файла до разрешённого размера."
+  },
+  {
+    "id": "INC-022",
+    "http_status": 403,
+    "summary": "Нет доступа к загрузке файла",
+    "symptoms": "Upload failed. Forbidden. Permission denied. Нет прав на загрузку файла.",
+    "resolution": "В тестовом инциденте загрузка прошла после выдачи роли с правом загрузки."
+  },
+  {
+    "id": "INC-031",
+    "http_status": 504,
+    "summary": "Тайм-аут при получении результата",
+    "symptoms": "Gateway Timeout. Export timed out. Запрос выгрузки не успел завершиться.",
+    "resolution": "В тестовом инциденте выгрузку перенесли в фоновую задачу с выдачей статуса."
+  },
+  {
+    "id": "INC-046",
+    "http_status": null,
+    "summary": "Неподдерживаемый тип вложения",
+    "symptoms": "Unsupported file format. Attachment must be PNG or JPEG. Неподдерживаемый формат вложения.",
+    "resolution": "В тестовом инциденте вложение экспортировали в PNG и отправили повторно."
+  }
+]
