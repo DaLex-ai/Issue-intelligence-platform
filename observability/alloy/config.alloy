@@ -1,5 +1,5 @@
 discovery.docker "local" {
-  host = "unix:///var/run/docker.sock"
+  host = "tcp://socket-proxy:2375"
   filter {
     name = "label"
     values = ["com.docker.compose.project=" + sys.env("IIP_COMPOSE_PROJECT")]
@@ -18,7 +18,7 @@ discovery.relabel "iip" {
   }
 }
 loki.source.docker "iip" {
-  host = "unix:///var/run/docker.sock"
+  host = "tcp://socket-proxy:2375"
   targets = discovery.relabel.iip.output
   forward_to = [loki.process.iip.receiver]
 }

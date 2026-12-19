@@ -5,6 +5,8 @@ from contextlib import asynccontextmanager, suppress
 from time import perf_counter
 
 from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from opentelemetry.trace import SpanKind
 
 from issue_intelligence_platform import __version__
@@ -14,6 +16,7 @@ from issue_intelligence_platform.api.routes.version import router as version_rou
 from issue_intelligence_platform.core import telemetry as obs
 from issue_intelligence_platform.core.config import settings
 from issue_intelligence_platform.core.logging import configure_logging
+from issue_intelligence_platform.core.security import SecurityMiddleware
 from issue_intelligence_platform.db.database import (
     engine,
     initialize_schema,
@@ -30,6 +33,7 @@ logger = logging.getLogger("issue_intelligence.http")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    settings.validate_api_security()
     publisher = ConfirmingPublisher()
     try:
         await initialize_schema()
@@ -111,6 +115,20 @@ async def log_requests(request: Request, call_next):
                     },
                 )
 
+
+@app.exception_handler(RequestValidationError)
+async def safe_validation_error(_request, exc):
+    return JSONResponse(
+        status_code=422,
+        content={
+            "detail": [
+                {"loc": error["loc"], "type": error["type"]} for error in exc.errors()
+            ]
+        },
+    )
+
+
+app.add_middleware(SecurityMiddleware)
 
 app.include_router(health_router)
 app.include_router(version_router)

@@ -1,0 +1,1142 @@
+[
+  {
+    "workers": 1,
+    "tasks": 420,
+    "sql_succeeded": 420,
+    "ready_peak": 20.0,
+    "source_per_s_median": 3.785781890169547,
+    "workers_per_s_median": 3.7858494946248085,
+    "observability_peak_mib": 362.3,
+    "queue_alert_fired": false,
+    "dlq_alert_fired": true,
+    "samples": [
+      {
+        "elapsed_s": 0.01,
+        "ready": 0.0,
+        "source_per_s": null,
+        "workers_per_s": 0.0,
+        "workers": [
+          {
+            "metric": {
+              "worker": "e333f516-39a5-47c0-8758-71089bdff87d"
+            },
+            "value": [
+              1793982218.784,
+              "0"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "inactive",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 44.05,
+          "iip-observe-qa-loki-1": 59.47,
+          "iip-observe-qa-tempo-1": 44.76,
+          "iip-observe-qa-otel-collector-1": 45.09,
+          "iip-observe-qa-prometheus-1": 28.98,
+          "iip-observe-qa-grafana-1": 93.41
+        }
+      },
+      {
+        "elapsed_s": 5.55,
+        "ready": 0.0,
+        "source_per_s": null,
+        "workers_per_s": 0.0,
+        "workers": [
+          {
+            "metric": {
+              "worker": "e333f516-39a5-47c0-8758-71089bdff87d"
+            },
+            "value": [
+              1793982224.29,
+              "0"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "inactive",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 44.07,
+          "iip-observe-qa-loki-1": 59.49,
+          "iip-observe-qa-tempo-1": 46.17,
+          "iip-observe-qa-otel-collector-1": 45.78,
+          "iip-observe-qa-prometheus-1": 29.03,
+          "iip-observe-qa-grafana-1": 93.4
+        }
+      },
+      {
+        "elapsed_s": 11.19,
+        "ready": 18.0,
+        "source_per_s": 0.9481845618322872,
+        "workers_per_s": 0.7684,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982229.957,
+              "0.7690666666666667"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "inactive",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 44.07,
+          "iip-observe-qa-loki-1": 59.52,
+          "iip-observe-qa-tempo-1": 46.2,
+          "iip-observe-qa-otel-collector-1": 46.56,
+          "iip-observe-qa-prometheus-1": 29.07,
+          "iip-observe-qa-grafana-1": 93.41
+        }
+      },
+      {
+        "elapsed_s": 16.86,
+        "ready": 20.0,
+        "source_per_s": 1.5641460433852734,
+        "workers_per_s": 1.4453933333333335,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982235.605,
+              "1.4460266666666668"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "inactive",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 44.21,
+          "iip-observe-qa-loki-1": 59.55,
+          "iip-observe-qa-tempo-1": 44.63,
+          "iip-observe-qa-otel-collector-1": 47.96,
+          "iip-observe-qa-prometheus-1": 33.0,
+          "iip-observe-qa-grafana-1": 93.42
+        }
+      },
+      {
+        "elapsed_s": 22.61,
+        "ready": 20.0,
+        "source_per_s": 2.2366166666666665,
+        "workers_per_s": 2.1468763672729545,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982241.367,
+              "2.1473763985249077"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "inactive",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 45.2,
+          "iip-observe-qa-loki-1": 59.57,
+          "iip-observe-qa-tempo-1": 45.21,
+          "iip-observe-qa-otel-collector-1": 48.05,
+          "iip-observe-qa-prometheus-1": 33.0,
+          "iip-observe-qa-grafana-1": 92.23
+        }
+      },
+      {
+        "elapsed_s": 28.42,
+        "ready": 18.0,
+        "source_per_s": 2.9511075942829046,
+        "workers_per_s": 2.9100400000000004,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982247.166,
+              "2.91042"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "pending",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 45.45,
+          "iip-observe-qa-loki-1": 59.62,
+          "iip-observe-qa-tempo-1": 45.64,
+          "iip-observe-qa-otel-collector-1": 48.37,
+          "iip-observe-qa-prometheus-1": 33.01,
+          "iip-observe-qa-grafana-1": 92.29
+        }
+      },
+      {
+        "elapsed_s": 33.56,
+        "ready": 18.0,
+        "source_per_s": 3.642727045462662,
+        "workers_per_s": 3.5332769230769228,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982252.314,
+              "3.533653846153846"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "pending",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 46.29,
+          "iip-observe-qa-loki-1": 59.63,
+          "iip-observe-qa-tempo-1": 47.8,
+          "iip-observe-qa-otel-collector-1": 48.85,
+          "iip-observe-qa-prometheus-1": 33.01,
+          "iip-observe-qa-grafana-1": 92.27
+        }
+      },
+      {
+        "elapsed_s": 39.23,
+        "ready": 18.0,
+        "source_per_s": 3.5716836916922636,
+        "workers_per_s": 3.7859847131937996,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982257.992,
+              "3.7859847131937996"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "inactive",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 46.59,
+          "iip-observe-qa-loki-1": 59.67,
+          "iip-observe-qa-tempo-1": 48.38,
+          "iip-observe-qa-otel-collector-1": 49.16,
+          "iip-observe-qa-prometheus-1": 33.02,
+          "iip-observe-qa-grafana-1": 92.3
+        }
+      },
+      {
+        "elapsed_s": 44.76,
+        "ready": 18.0,
+        "source_per_s": 3.714551039359954,
+        "workers_per_s": 3.7859847131937996,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982263.509,
+              "3.7859847131937996"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "inactive",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 47.24,
+          "iip-observe-qa-loki-1": 59.92,
+          "iip-observe-qa-tempo-1": 50.13,
+          "iip-observe-qa-otel-collector-1": 49.34,
+          "iip-observe-qa-prometheus-1": 33.07,
+          "iip-observe-qa-grafana-1": 92.31
+        }
+      },
+      {
+        "elapsed_s": 50.45,
+        "ready": 18.0,
+        "source_per_s": 3.7307692307692304,
+        "workers_per_s": 3.7858494946248085,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982269.218,
+              "3.7858494946248085"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "inactive",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 47.82,
+          "iip-observe-qa-loki-1": 59.93,
+          "iip-observe-qa-tempo-1": 51.02,
+          "iip-observe-qa-otel-collector-1": 49.44,
+          "iip-observe-qa-prometheus-1": 33.32,
+          "iip-observe-qa-grafana-1": 92.28
+        }
+      },
+      {
+        "elapsed_s": 55.76,
+        "ready": 18.0,
+        "source_per_s": 3.7859847131937996,
+        "workers_per_s": 3.7859847131937996,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982274.5,
+              "3.7859847131937996"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "inactive",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 48.68,
+          "iip-observe-qa-loki-1": 59.76,
+          "iip-observe-qa-tempo-1": 53.11,
+          "iip-observe-qa-otel-collector-1": 49.54,
+          "iip-observe-qa-prometheus-1": 33.47,
+          "iip-observe-qa-grafana-1": 92.29
+        }
+      },
+      {
+        "elapsed_s": 61.44,
+        "ready": 18.0,
+        "source_per_s": 3.714551039359954,
+        "workers_per_s": 3.7859847131937996,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982280.182,
+              "3.7859847131937996"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "inactive",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 49.27,
+          "iip-observe-qa-loki-1": 61.21,
+          "iip-observe-qa-tempo-1": 55.64,
+          "iip-observe-qa-otel-collector-1": 49.57,
+          "iip-observe-qa-prometheus-1": 33.5,
+          "iip-observe-qa-grafana-1": 92.3
+        }
+      },
+      {
+        "elapsed_s": 67.11,
+        "ready": 20.0,
+        "source_per_s": 3.7858494946248085,
+        "workers_per_s": 3.7144183720847175,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982285.844,
+              "3.7144183720847175"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "inactive",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 50.05,
+          "iip-observe-qa-loki-1": 61.8,
+          "iip-observe-qa-tempo-1": 56.7,
+          "iip-observe-qa-otel-collector-1": 49.58,
+          "iip-observe-qa-prometheus-1": 33.6,
+          "iip-observe-qa-grafana-1": 92.31
+        }
+      },
+      {
+        "elapsed_s": 72.91,
+        "ready": 18.0,
+        "source_per_s": 3.7859847131937996,
+        "workers_per_s": 3.7859847131937996,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982291.651,
+              "3.7859847131937996"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "inactive",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 51.18,
+          "iip-observe-qa-loki-1": 64.41,
+          "iip-observe-qa-tempo-1": 58.42,
+          "iip-observe-qa-otel-collector-1": 49.6,
+          "iip-observe-qa-prometheus-1": 33.72,
+          "iip-observe-qa-grafana-1": 92.31
+        }
+      },
+      {
+        "elapsed_s": 78.62,
+        "ready": 20.0,
+        "source_per_s": 3.7144183720847175,
+        "workers_per_s": 3.7858494946248085,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982297.359,
+              "3.7858494946248085"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "inactive",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 51.34,
+          "iip-observe-qa-loki-1": 66.11,
+          "iip-observe-qa-tempo-1": 59.99,
+          "iip-observe-qa-otel-collector-1": 49.61,
+          "iip-observe-qa-prometheus-1": 33.76,
+          "iip-observe-qa-grafana-1": 92.38
+        }
+      },
+      {
+        "elapsed_s": 83.62,
+        "ready": 18.0,
+        "source_per_s": 3.7859847131937996,
+        "workers_per_s": 3.714551039359954,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982302.394,
+              "3.714551039359954"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "inactive",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 51.41,
+          "iip-observe-qa-loki-1": 67.46,
+          "iip-observe-qa-tempo-1": 61.68,
+          "iip-observe-qa-otel-collector-1": 49.62,
+          "iip-observe-qa-prometheus-1": 33.82,
+          "iip-observe-qa-grafana-1": 92.38
+        }
+      },
+      {
+        "elapsed_s": 89.33,
+        "ready": 20.0,
+        "source_per_s": 3.7858494946248085,
+        "workers_per_s": 3.7858494946248085,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982308.08,
+              "3.7858494946248085"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "pending",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 51.4,
+          "iip-observe-qa-loki-1": 68.72,
+          "iip-observe-qa-tempo-1": 62.54,
+          "iip-observe-qa-otel-collector-1": 49.62,
+          "iip-observe-qa-prometheus-1": 33.82,
+          "iip-observe-qa-grafana-1": 92.42
+        }
+      },
+      {
+        "elapsed_s": 94.67,
+        "ready": 20.0,
+        "source_per_s": 3.7858494946248085,
+        "workers_per_s": 3.7858494946248085,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982313.417,
+              "3.7858494946248085"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "pending",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 51.41,
+          "iip-observe-qa-loki-1": 70.68,
+          "iip-observe-qa-tempo-1": 63.55,
+          "iip-observe-qa-otel-collector-1": 49.63,
+          "iip-observe-qa-prometheus-1": 33.82,
+          "iip-observe-qa-grafana-1": 92.42
+        }
+      },
+      {
+        "elapsed_s": 100.38,
+        "ready": 20.0,
+        "source_per_s": 3.7857142857142856,
+        "workers_per_s": 3.714285714285714,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982319.136,
+              "3.714285714285714"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "pending",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 51.42,
+          "iip-observe-qa-loki-1": 70.78,
+          "iip-observe-qa-tempo-1": 63.72,
+          "iip-observe-qa-otel-collector-1": 49.63,
+          "iip-observe-qa-prometheus-1": 33.84,
+          "iip-observe-qa-grafana-1": 92.43
+        }
+      },
+      {
+        "elapsed_s": 105.7,
+        "ready": 20.0,
+        "source_per_s": 3.7859847131937996,
+        "workers_per_s": 3.7859847131937996,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982324.484,
+              "3.7859847131937996"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "pending",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 51.42,
+          "iip-observe-qa-loki-1": 70.82,
+          "iip-observe-qa-tempo-1": 63.81,
+          "iip-observe-qa-otel-collector-1": 49.64,
+          "iip-observe-qa-prometheus-1": 33.84,
+          "iip-observe-qa-grafana-1": 92.44
+        }
+      },
+      {
+        "elapsed_s": 111.39,
+        "ready": 19.0,
+        "source_per_s": 3.7857142857142856,
+        "workers_per_s": 3.7857142857142856,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982330.148,
+              "3.7857142857142856"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "pending",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 51.44,
+          "iip-observe-qa-loki-1": 70.84,
+          "iip-observe-qa-tempo-1": 63.84,
+          "iip-observe-qa-otel-collector-1": 49.67,
+          "iip-observe-qa-prometheus-1": 33.84,
+          "iip-observe-qa-grafana-1": 92.45
+        }
+      },
+      {
+        "elapsed_s": 117.09,
+        "ready": 0.0,
+        "source_per_s": 3.0001071466838103,
+        "workers_per_s": 3.642987249544627,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982335.846,
+              "3.642987249544627"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "pending",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 51.45,
+          "iip-observe-qa-loki-1": 70.85,
+          "iip-observe-qa-tempo-1": 63.9,
+          "iip-observe-qa-otel-collector-1": 49.81,
+          "iip-observe-qa-prometheus-1": 33.86,
+          "iip-observe-qa-grafana-1": 92.45
+        }
+      }
+    ]
+  },
+  {
+    "workers": 2,
+    "tasks": 420,
+    "sql_succeeded": 420,
+    "ready_peak": 20.0,
+    "source_per_s_median": 7.607414550519662,
+    "workers_per_s_median": 7.571698989249617,
+    "observability_peak_mib": 379.0,
+    "queue_alert_fired": false,
+    "dlq_alert_fired": true,
+    "samples": [
+      {
+        "elapsed_s": 0.01,
+        "ready": 0.0,
+        "source_per_s": 0.5714693906707622,
+        "workers_per_s": 1.2858061290092149,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982353.519,
+              "1.2858061290092149"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "inactive",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 51.49,
+          "iip-observe-qa-loki-1": 71.15,
+          "iip-observe-qa-tempo-1": 63.91,
+          "iip-observe-qa-otel-collector-1": 50.82,
+          "iip-observe-qa-prometheus-1": 33.89,
+          "iip-observe-qa-grafana-1": 92.58
+        }
+      },
+      {
+        "elapsed_s": 5.7,
+        "ready": 0.0,
+        "source_per_s": 0.0,
+        "workers_per_s": 0.7143367383384527,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982359.185,
+              "0.46157396722824834"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "inactive",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 51.52,
+          "iip-observe-qa-loki-1": 71.25,
+          "iip-observe-qa-tempo-1": 63.93,
+          "iip-observe-qa-otel-collector-1": 51.5,
+          "iip-observe-qa-prometheus-1": 33.9,
+          "iip-observe-qa-grafana-1": 92.72
+        }
+      },
+      {
+        "elapsed_s": 11.05,
+        "ready": 20.0,
+        "source_per_s": 2.321677322570275,
+        "workers_per_s": 1.556216082809501,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982364.548,
+              "0.7857984784084008"
+            ]
+          },
+          {
+            "metric": {
+              "worker": "ae353b9e3a0e"
+            },
+            "value": [
+              1793982364.548,
+              "0.7707926981745435"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "inactive",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 51.8,
+          "iip-observe-qa-loki-1": 71.27,
+          "iip-observe-qa-tempo-1": 64.04,
+          "iip-observe-qa-otel-collector-1": 53.82,
+          "iip-observe-qa-prometheus-1": 33.9,
+          "iip-observe-qa-grafana-1": 92.74
+        }
+      },
+      {
+        "elapsed_s": 16.7,
+        "ready": 20.0,
+        "source_per_s": 3.964568897778413,
+        "workers_per_s": 2.997126852480948,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982370.216,
+              "1.5001071505107508"
+            ]
+          },
+          {
+            "metric": {
+              "worker": "ae353b9e3a0e"
+            },
+            "value": [
+              1793982370.216,
+              "1.4976530986431977"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "inactive",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 51.85,
+          "iip-observe-qa-loki-1": 71.29,
+          "iip-observe-qa-tempo-1": 64.15,
+          "iip-observe-qa-otel-collector-1": 54.02,
+          "iip-observe-qa-prometheus-1": 33.91,
+          "iip-observe-qa-grafana-1": 92.87
+        }
+      },
+      {
+        "elapsed_s": 22.41,
+        "ready": 20.0,
+        "source_per_s": 5.607343119397122,
+        "workers_per_s": 4.5466368597335425,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982375.925,
+              "2.285795921282903"
+            ]
+          },
+          {
+            "metric": {
+              "worker": "ae353b9e3a0e"
+            },
+            "value": [
+              1793982375.925,
+              "2.262778680668417"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "pending",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 51.92,
+          "iip-observe-qa-loki-1": 71.29,
+          "iip-observe-qa-tempo-1": 64.66,
+          "iip-observe-qa-otel-collector-1": 56.25,
+          "iip-observe-qa-prometheus-1": 34.21,
+          "iip-observe-qa-grafana-1": 92.86
+        }
+      },
+      {
+        "elapsed_s": 28.2,
+        "ready": 20.0,
+        "source_per_s": 7.250258937819209,
+        "workers_per_s": 6.041290064841684,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982381.758,
+              "3.071538269223901"
+            ]
+          },
+          {
+            "metric": {
+              "worker": "ae353b9e3a0e"
+            },
+            "value": [
+              1793982381.758,
+              "2.9734430402763885"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "pending",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 52.06,
+          "iip-observe-qa-loki-1": 71.3,
+          "iip-observe-qa-tempo-1": 64.72,
+          "iip-observe-qa-otel-collector-1": 56.28,
+          "iip-observe-qa-prometheus-1": 33.91,
+          "iip-observe-qa-grafana-1": 92.84
+        }
+      },
+      {
+        "elapsed_s": 33.97,
+        "ready": 20.0,
+        "source_per_s": 7.607414550519662,
+        "workers_per_s": 7.4527340262152215,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982387.484,
+              "3.7144183720847175"
+            ]
+          },
+          {
+            "metric": {
+              "worker": "ae353b9e3a0e"
+            },
+            "value": [
+              1793982387.484,
+              "3.738829958212793"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "pending",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 52.09,
+          "iip-observe-qa-loki-1": 71.31,
+          "iip-observe-qa-tempo-1": 64.95,
+          "iip-observe-qa-otel-collector-1": 56.29,
+          "iip-observe-qa-prometheus-1": 33.91,
+          "iip-observe-qa-grafana-1": 92.84
+        }
+      },
+      {
+        "elapsed_s": 38.94,
+        "ready": 20.0,
+        "source_per_s": 7.571698989249617,
+        "workers_per_s": 7.464552305439481,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982392.447,
+              "3.642987249544627"
+            ]
+          },
+          {
+            "metric": {
+              "worker": "ae353b9e3a0e"
+            },
+            "value": [
+              1793982392.447,
+              "3.8215650558948537"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "pending",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 52.21,
+          "iip-observe-qa-loki-1": 71.33,
+          "iip-observe-qa-tempo-1": 65.87,
+          "iip-observe-qa-otel-collector-1": 56.31,
+          "iip-observe-qa-prometheus-1": 34.04,
+          "iip-observe-qa-grafana-1": 92.82
+        }
+      },
+      {
+        "elapsed_s": 44.72,
+        "ready": 20.0,
+        "source_per_s": 7.6431301117897075,
+        "workers_per_s": 7.571698989249617,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982398.202,
+              "3.7144183720847175"
+            ]
+          },
+          {
+            "metric": {
+              "worker": "ae353b9e3a0e"
+            },
+            "value": [
+              1793982398.202,
+              "3.857280617164899"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "pending",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 52.43,
+          "iip-observe-qa-loki-1": 71.34,
+          "iip-observe-qa-tempo-1": 66.09,
+          "iip-observe-qa-otel-collector-1": 57.32,
+          "iip-observe-qa-prometheus-1": 34.42,
+          "iip-observe-qa-grafana-1": 92.82
+        }
+      },
+      {
+        "elapsed_s": 50.01,
+        "ready": 18.0,
+        "source_per_s": 7.571698989249617,
+        "workers_per_s": 7.571698989249617,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982403.495,
+              "3.7858494946248085"
+            ]
+          },
+          {
+            "metric": {
+              "worker": "ae353b9e3a0e"
+            },
+            "value": [
+              1793982403.495,
+              "3.7858494946248085"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "pending",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 52.79,
+          "iip-observe-qa-loki-1": 71.83,
+          "iip-observe-qa-tempo-1": 66.92,
+          "iip-observe-qa-otel-collector-1": 57.33,
+          "iip-observe-qa-prometheus-1": 34.44,
+          "iip-observe-qa-grafana-1": 92.83
+        }
+      },
+      {
+        "elapsed_s": 55.67,
+        "ready": 20.0,
+        "source_per_s": 7.643403100221445,
+        "workers_per_s": 7.571969426387598,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982409.155,
+              "3.714551039359954"
+            ]
+          },
+          {
+            "metric": {
+              "worker": "ae353b9e3a0e"
+            },
+            "value": [
+              1793982409.155,
+              "3.8574183870276446"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "pending",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 53.23,
+          "iip-observe-qa-loki-1": 71.88,
+          "iip-observe-qa-tempo-1": 67.32,
+          "iip-observe-qa-otel-collector-1": 57.34,
+          "iip-observe-qa-prometheus-1": 34.45,
+          "iip-observe-qa-grafana-1": 92.83
+        }
+      },
+      {
+        "elapsed_s": 61.03,
+        "ready": 1.0,
+        "source_per_s": 6.679048503464533,
+        "workers_per_s": 7.607686263304522,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982414.521,
+              "3.7859847131937996"
+            ]
+          },
+          {
+            "metric": {
+              "worker": "ae353b9e3a0e"
+            },
+            "value": [
+              1793982414.521,
+              "3.8217015501107223"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "pending",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 53.46,
+          "iip-observe-qa-loki-1": 72.0,
+          "iip-observe-qa-tempo-1": 68.57,
+          "iip-observe-qa-otel-collector-1": 57.34,
+          "iip-observe-qa-prometheus-1": 34.47,
+          "iip-observe-qa-grafana-1": 92.85
+        }
+      },
+      {
+        "elapsed_s": 66.7,
+        "ready": 0.0,
+        "source_per_s": 5.107325261616487,
+        "workers_per_s": 6.107360977177756,
+        "workers": [
+          {
+            "metric": {
+              "worker": "7d7a65df956d"
+            },
+            "value": [
+              1793982420.227,
+              "3.0358227079538556"
+            ]
+          },
+          {
+            "metric": {
+              "worker": "ae353b9e3a0e"
+            },
+            "value": [
+              1793982420.227,
+              "3.071538269223901"
+            ]
+          }
+        ],
+        "alerts": {
+          "Work queue above 90 percent": "pending",
+          "Dead letter queue has messages": "firing"
+        },
+        "memory_mib": {
+          "iip-observe-qa-alloy-1": 53.48,
+          "iip-observe-qa-loki-1": 72.06,
+          "iip-observe-qa-tempo-1": 68.73,
+          "iip-observe-qa-otel-collector-1": 57.35,
+          "iip-observe-qa-prometheus-1": 34.48,
+          "iip-observe-qa-grafana-1": 92.88
+        }
+      }
+    ]
+  }
+]

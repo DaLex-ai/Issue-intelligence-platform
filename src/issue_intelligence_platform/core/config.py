@@ -3,6 +3,11 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
+    # Local mode remains compatible with existing demos; configure a key for shared use.
+    iip_env: str = "local"
+    api_key: str = Field(default="", repr=False)
+    api_max_body_bytes: int = Field(default=2_000_000, ge=1024, le=10_000_000)
+    api_requests_per_minute: int = Field(default=0, ge=0)
     database_url: str = "postgresql+asyncpg://localhost:5432/issue_intelligence"
     mlflow_tracking_uri: str = "http://mlflow:5000"
     mlflow_model_name: str = "issue-priority-classifier"
@@ -48,9 +53,17 @@ class Settings(BaseSettings):
             )
         return self
 
+    def validate_api_security(self):
+        if self.iip_env.lower() in {"prod", "production"}:
+            if len(self.api_key) < 32 or self.api_requests_per_minute < 1:
+                raise ValueError(
+                    "Production requires API_KEY (32+ chars) and rate limit"
+                )
+
     model_config = SettingsConfigDict(
         env_file=".env",
         extra="ignore",
+        hide_input_in_errors=True,
     )
 
 

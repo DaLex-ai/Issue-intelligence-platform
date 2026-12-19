@@ -2,10 +2,11 @@
 
 from uuid import UUID
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class TaskCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     summary: str = Field(min_length=1, max_length=10000)
     description: str = Field(default="", max_length=200000)
 

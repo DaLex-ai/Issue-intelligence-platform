@@ -24,6 +24,10 @@ class TaskState(StrEnum):
     REJECTED = "REJECTED"
 
 
+class IdempotencyConflict(ValueError):
+    """The task identifier already belongs to a different payload."""
+
+
 class PublicationInProgress(Exception):
     """Another publisher still owns this task's admission."""
 
@@ -70,7 +74,7 @@ def as_dict(task: Task) -> dict:
         "model_version": task.model_version,
         "attempts": task.attempts,
         "inference_seconds": task.inference_seconds,
-        "error": task.last_error,
+        "error": "Task failed" if task.last_error else None,
     }
 
 
@@ -118,7 +122,7 @@ class TaskStore:
             obj = await session.get(Task, str(task_id), with_for_update=True)
             if obj is not None:
                 if obj.summary != summary or obj.description != description:
-                    raise ValueError("task ID reused with different payload")
+                    raise IdempotencyConflict("task ID reused with different payload")
                 if obj.state == TaskState.PUBLISHING:
                     raise PublicationInProgress("admission is still in progress")
                 if obj.state != TaskState.REJECTED:

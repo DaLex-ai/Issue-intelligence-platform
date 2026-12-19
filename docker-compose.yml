@@ -22,7 +22,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
 
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
 
     volumes:
       - postgres_data:/var/lib/postgresql/data
@@ -52,9 +52,12 @@ services:
   rabbitmq:
     image: rabbitmq:4.1-management-alpine
     hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-guest}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-guest}
     ports:
-      - "5672:5672"
-      - "15672:15672"
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
       - ./observability/rabbitmq-enabled-plugins:/etc/rabbitmq/enabled_plugins:ro
@@ -67,6 +70,7 @@ services:
       retries: 15
 
   app:
+    security_opt: [no-new-privileges:true]
     build:
       context: .
 
@@ -77,7 +81,7 @@ services:
       MLFLOW_TRACKING_URI: http://mlflow:5000
       MLFLOW_MODEL_NAME: issue-priority-classifier
       MLFLOW_MODEL_ALIAS: champion
-      RABBIT_URL: amqp://guest:guest@rabbitmq:5672/
+      RABBIT_URL: amqp://${RABBITMQ_USER:-guest}:${RABBITMQ_PASSWORD:-guest}@rabbitmq:5672/
       RABBIT_MAX_LENGTH: ${RABBIT_MAX_LENGTH:-20}
       ENABLE_BACKPRESSURE: ${ENABLE_BACKPRESSURE:-true}
       PUBLICATION_TIMEOUT_SECONDS: ${PUBLICATION_TIMEOUT_SECONDS:-30}
@@ -85,12 +89,15 @@ services:
       PUBLISHER_CONFIRM_TIMEOUT: ${PUBLISHER_CONFIRM_TIMEOUT:-2}
       API_OPERATION_TIMEOUT_SECONDS: ${API_OPERATION_TIMEOUT_SECONDS:-5}
       API_RETRY_AFTER_SECONDS: ${API_RETRY_AFTER_SECONDS:-0}
+      API_KEY: ${API_KEY:-}
+      API_MAX_BODY_BYTES: ${API_MAX_BODY_BYTES:-2000000}
+      API_REQUESTS_PER_MINUTE: ${API_REQUESTS_PER_MINUTE:-0}
       API_PUBLISH_SLOTS: ${API_PUBLISH_SLOTS:-4}
       WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-2}
       INFERENCE_DELAY_SECONDS: ${INFERENCE_DELAY_SECONDS:-0.5}
 
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
 
     depends_on:
       db:
@@ -125,6 +132,7 @@ services:
         max-file: "3"
 
   worker:
+    security_opt: [no-new-privileges:true]
     build:
       context: .
     command: ["python", "-m", "issue_intelligence_platform.pipeline.worker"]
@@ -135,7 +143,7 @@ services:
       MLFLOW_TRACKING_URI: http://mlflow:5000
       MLFLOW_MODEL_NAME: issue-priority-classifier
       MLFLOW_MODEL_ALIAS: champion
-      RABBIT_URL: amqp://guest:guest@rabbitmq:5672/
+      RABBIT_URL: amqp://${RABBITMQ_USER:-guest}:${RABBITMQ_PASSWORD:-guest}@rabbitmq:5672/
       RABBIT_MAX_LENGTH: ${RABBIT_MAX_LENGTH:-20}
       ENABLE_BACKPRESSURE: ${ENABLE_BACKPRESSURE:-true}
       PUBLICATION_TIMEOUT_SECONDS: ${PUBLICATION_TIMEOUT_SECONDS:-30}
@@ -169,6 +177,7 @@ services:
     cpus: 2.0
 
   batch:
+    security_opt: [no-new-privileges:true]
     build:
       context: .
     profiles: ["batch"]
@@ -179,7 +188,7 @@ services:
       <<: *telemetry
       OTEL_SERVICE_NAME: ${OTEL_SERVICE_NAME_BATCH:-batch}
       DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
-      RABBIT_URL: amqp://guest:guest@rabbitmq:5672/
+      RABBIT_URL: amqp://${RABBITMQ_USER:-guest}:${RABBITMQ_PASSWORD:-guest}@rabbitmq:5672/
       RABBIT_MAX_LENGTH: ${RABBIT_MAX_LENGTH:-20}
       ENABLE_BACKPRESSURE: ${ENABLE_BACKPRESSURE:-true}
       PUBLICATION_TIMEOUT_SECONDS: ${PUBLICATION_TIMEOUT_SECONDS:-30}
@@ -196,6 +205,24 @@ services:
     networks:
       - backend
     mem_limit: 256m
+
+  rag-db:
+    image: pgvector/pgvector:pg17@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
+    profiles: ["rag"]
+    environment:
+      POSTGRES_DB: iip_rag
+      POSTGRES_USER: iip_rag
+      POSTGRES_PASSWORD: ${RAG_DB_PASSWORD:-local-rag}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - rag_data:/var/lib/postgresql/data
+    networks: [rag_backend]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "iip_rag", "-d", "iip_rag"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
   mlflow-db:
     image: postgres:17-alpine
@@ -231,8 +258,8 @@ services:
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
 
     ports:
-      - "19000:9000"
-      - "19001:9001"
+      - "127.0.0.1:19000:9000"
+      - "127.0.0.1:19001:9001"
 
     volumes:
       - minio_data:/data
@@ -297,7 +324,7 @@ services:
       "
 
     ports:
-      - "5000:5000"
+      - "127.0.0.1:5000:5000"
 
     depends_on:
       mlflow-db:
@@ -322,6 +349,7 @@ services:
       start_period: 15s
 
 volumes:
+  rag_data:
   postgres_data:
   rabbitmq_data:
   mlflow_postgres_data:
@@ -329,3 +357,4 @@ volumes:
 
 networks:
   backend:
+  rag_backend:

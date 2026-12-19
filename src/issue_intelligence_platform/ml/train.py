@@ -206,6 +206,19 @@ def main() -> None:
     split_manifest = {
         "source": source,
         "prepared_sha256": prepared_digest,
+        "raw_sha256": hashlib.sha256(
+            raw_df.to_json(orient="records", force_ascii=False).encode()
+        ).hexdigest(),
+        "train_sha256": hashlib.sha256(
+            df.loc[x_train.index, ["text", "Priority"]]
+            .to_json(orient="records", force_ascii=False)
+            .encode()
+        ).hexdigest(),
+        "test_sha256": hashlib.sha256(
+            df.loc[x_test.index, ["text", "Priority"]]
+            .to_json(orient="records", force_ascii=False)
+            .encode()
+        ).hexdigest(),
         "row_count": len(df),
         "test_size": 0.2,
         "random_state": RANDOM_STATE,

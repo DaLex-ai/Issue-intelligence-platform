@@ -219,3 +219,5 @@ __marimo__/
 
 # Local screenshot agent drafts
 /results/bug_reports/
+
+.venv-rag/

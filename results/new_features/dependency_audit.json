@@ -1,0 +1,84 @@
+{
+  "scope": "locked runtime including screenshot and semantic RAG; excludes dev tools and container OS",
+  "before": {
+    "advisories": 116,
+    "affected": [
+      {
+        "fixed_versions": [
+          "3.14.4"
+        ],
+        "advisories": 17,
+        "name": "aiohttp",
+        "version": "3.14.3"
+      },
+      {
+        "fixed_versions": [
+          "2026.10.18"
+        ],
+        "advisories": 2,
+        "name": "certifi",
+        "version": "2026.7.22"
+      },
+      {
+        "fixed_versions": [
+          "4.0.9",
+          "4.2.1",
+          "4.2.12",
+          "4.3.0"
+        ],
+        "advisories": 40,
+        "name": "filelock",
+        "version": "3.32.7"
+      },
+      {
+        "fixed_versions": [
+          "3.2.0",
+          "3.2.1"
+        ],
+        "advisories": 6,
+        "name": "gitpython",
+        "version": "3.1.62"
+      },
+      {
+        "fixed_versions": [
+          "3.17.0",
+          "3.18.0"
+        ],
+        "advisories": 3,
+        "name": "mlflow",
+        "version": "3.16.1"
+      },
+      {
+        "fixed_versions": [
+          "1.45.1",
+          "1.45.2"
+        ],
+        "advisories": 2,
+        "name": "opentelemetry-api",
+        "version": "1.45.0"
+      },
+      {
+        "fixed_versions": [
+          "13.0.0"
+        ],
+        "advisories": 42,
+        "name": "pillow",
+        "version": "12.3.0"
+      },
+      {
+        "fixed_versions": [
+          "0.6.5"
+        ],
+        "advisories": 4,
+        "name": "pyasn1",
+        "version": "0.6.4"
+      }
+    ],
+    "packages": 133
+  },
+  "after": {
+    "advisories": 0,
+    "affected": [],
+    "packages": 134
+  }
+}
