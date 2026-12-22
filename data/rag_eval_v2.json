@@ -1,0 +1,122 @@
+[
+  {
+    "id": "eval-1",
+    "question": "The import refuses a huge attachment",
+    "http_status": null,
+    "expected": [
+      "INC-017"
+    ]
+  },
+  {
+    "id": "eval-2",
+    "question": "A 50 MB file is over the allowed limit",
+    "http_status": 413,
+    "expected": [
+      "INC-017"
+    ]
+  },
+  {
+    "id": "eval-3",
+    "question": "Не удаётся прикрепить слишком большой файл",
+    "http_status": null,
+    "expected": [
+      "INC-017"
+    ]
+  },
+  {
+    "id": "eval-4",
+    "question": "My access rights prevent uploading an attachment",
+    "http_status": null,
+    "expected": [
+      "INC-022"
+    ]
+  },
+  {
+    "id": "eval-5",
+    "question": "Forbidden while adding an attachment",
+    "http_status": 403,
+    "expected": [
+      "INC-022"
+    ]
+  },
+  {
+    "id": "eval-6",
+    "question": "У пользователя нет разрешения на загрузку",
+    "http_status": 403,
+    "expected": [
+      "INC-022"
+    ]
+  },
+  {
+    "id": "eval-7",
+    "question": "The download report takes forever and stops",
+    "http_status": null,
+    "expected": [
+      "INC-031"
+    ]
+  },
+  {
+    "id": "eval-8",
+    "question": "Exporting the results ends with an upstream timeout",
+    "http_status": 504,
+    "expected": [
+      "INC-031"
+    ]
+  },
+  {
+    "id": "eval-9",
+    "question": "Выгрузка отчёта завершилась по тайм-ауту",
+    "http_status": null,
+    "expected": [
+      "INC-031"
+    ]
+  },
+  {
+    "id": "eval-10",
+    "question": "The document extension is not accepted",
+    "http_status": null,
+    "expected": [
+      "INC-046"
+    ]
+  },
+  {
+    "id": "eval-11",
+    "question": "The system accepts images but rejects my PDF attachment",
+    "http_status": null,
+    "expected": [
+      "INC-046"
+    ]
+  },
+  {
+    "id": "eval-12",
+    "question": "Формат вложенного документа не поддерживается",
+    "http_status": null,
+    "expected": [
+      "INC-046"
+    ]
+  },
+  {
+    "id": "eval-13",
+    "question": "Unauthorized while signing into my account",
+    "http_status": 401,
+    "expected": []
+  },
+  {
+    "id": "eval-14",
+    "question": "The mouse battery does not charge",
+    "http_status": null,
+    "expected": []
+  },
+  {
+    "id": "eval-15",
+    "question": "A payment was charged twice",
+    "http_status": null,
+    "expected": []
+  },
+  {
+    "id": "eval-16",
+    "question": "The application displays an unrelated 418 status",
+    "http_status": 418,
+    "expected": []
+  }
+]

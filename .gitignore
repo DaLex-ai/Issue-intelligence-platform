@@ -221,3 +221,5 @@ __marimo__/
 /results/bug_reports/
 
 .venv-rag/
+
+/security/local/

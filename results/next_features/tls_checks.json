@@ -1,0 +1,40 @@
+[
+  {
+    "check": "Postgres verified TLS",
+    "passed": true
+  },
+  {
+    "check": "Postgres refuses plaintext",
+    "passed": true,
+    "error_type": "InvalidAuthorizationSpecificationError"
+  },
+  {
+    "check": "worker cannot insert tasks",
+    "passed": true,
+    "error_type": "InsufficientPrivilegeError"
+  },
+  {
+    "check": "API cannot execute DDL",
+    "passed": true,
+    "error_type": "InsufficientPrivilegeError"
+  },
+  {
+    "check": "AMQPS publisher/worker roles communicate",
+    "passed": true
+  },
+  {
+    "check": "publisher cannot consume tasks",
+    "passed": true,
+    "error_type": "ChannelAccessRefused"
+  },
+  {
+    "check": "worker cannot publish tasks",
+    "passed": true,
+    "error_type": "ChannelAccessRefused"
+  },
+  {
+    "check": "broker refuses plaintext",
+    "passed": true,
+    "error_type": "AMQPConnectionError"
+  }
+]

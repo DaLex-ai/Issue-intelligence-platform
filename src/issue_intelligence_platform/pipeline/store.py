@@ -44,6 +44,7 @@ class Task(Base):
     __tablename__ = "inference_tasks"
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    owner: Mapped[str | None] = mapped_column(String(64), nullable=True)
     summary: Mapped[str] = mapped_column(Text, nullable=False)
     description: Mapped[str] = mapped_column(Text, nullable=False, default="")
     state: Mapped[str] = mapped_column(String(16), nullable=False, index=True)
@@ -82,10 +83,16 @@ class TaskStore:
     def __init__(self, sessions: async_sessionmaker[AsyncSession]):
         self.sessions = sessions
 
-    async def get(self, task_id: UUID | str) -> dict | None:
+    async def get(
+        self, task_id: UUID | str, *, owner: str | None = None
+    ) -> dict | None:
         async with self.sessions() as session:
             obj = await session.get(Task, str(task_id))
-            return as_dict(obj) if obj is not None else None
+            return (
+                as_dict(obj)
+                if obj is not None and (owner is None or obj.owner == owner)
+                else None
+            )
 
     async def expire_publications(self, timeout: float) -> int:
         """Cancel abandoned admissions, never republish an uncertain message."""
@@ -103,25 +110,29 @@ class TaskStore:
             return result.rowcount
 
     async def stage(
-        self, task_id: UUID, summary: str, description: str
+        self, task_id: UUID, summary: str, description: str, *, owner: str | None = None
     ) -> datetime | None:
         # A missing row cannot be locked. Resolve a concurrent INSERT using the
         # primary-key constraint, then inspect the winner in a new transaction.
         try:
-            return await self._stage(task_id, summary, description)
+            return await self._stage(task_id, summary, description, owner=owner)
         except IntegrityError:
             async with self.sessions() as session:
                 if await session.get(Task, str(task_id)) is None:
                     raise
-            return await self._stage(task_id, summary, description)
+            return await self._stage(task_id, summary, description, owner=owner)
 
     async def _stage(
-        self, task_id: UUID, summary: str, description: str
+        self, task_id: UUID, summary: str, description: str, *, owner: str | None = None
     ) -> datetime | None:
         async with self.sessions.begin() as session:
             obj = await session.get(Task, str(task_id), with_for_update=True)
             if obj is not None:
-                if obj.summary != summary or obj.description != description:
+                if (
+                    obj.owner != owner
+                    or obj.summary != summary
+                    or obj.description != description
+                ):
                     raise IdempotencyConflict("task ID reused with different payload")
                 if obj.state == TaskState.PUBLISHING:
                     raise PublicationInProgress("admission is still in progress")
@@ -134,6 +145,7 @@ class TaskStore:
                 session.add(
                     Task(
                         id=str(task_id),
+                        owner=owner,
                         summary=summary,
                         description=description,
                         state=TaskState.PUBLISHING,

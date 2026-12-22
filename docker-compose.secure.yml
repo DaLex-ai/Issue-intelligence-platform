@@ -1,0 +1,98 @@
+# Fresh isolated demo only: never attach existing production volumes.
+x-secure-client: &secure-client
+  DATABASE_TLS_CA: /trust/ca.pem
+  DATABASE_INITIALIZE_SCHEMA: "false"
+  RABBIT_TLS_CA: /trust/ca.pem
+  RABBIT_DECLARE_TOPOLOGY: "false"
+
+services:
+  db:
+    ports: !override ["127.0.0.1:15432:5432"]
+    environment:
+      DB_API_PASSWORD: ${DB_API_PASSWORD:?generate secure.env}
+      DB_WORKER_PASSWORD: ${DB_WORKER_PASSWORD:?generate secure.env}
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        mkdir -p /tmp/iip-tls
+        cp /tls/server.key /tmp/iip-tls/server.key
+        cp /tls/server.pem /tmp/iip-tls/server.pem
+        chown -R postgres:postgres /tmp/iip-tls
+        chmod 600 /tmp/iip-tls/server.key
+        exec docker-entrypoint.sh postgres -c ssl=on -c ssl_cert_file=/tmp/iip-tls/server.pem -c ssl_key_file=/tmp/iip-tls/server.key -c hba_file=/etc/iip-pg-hba.conf
+    volumes:
+      - ./security/local/db:/tls:ro
+      - ./security/pg_hba.conf:/etc/iip-pg-hba.conf:ro
+      - ./security/postgres-init.sh:/docker-entrypoint-initdb.d/10-iip-roles.sh:ro
+
+  rabbitmq:
+    ports: !override ["127.0.0.1:15671:5671"]
+    volumes:
+      - ./security/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
+      - ./security/local/rabbitmq-definitions.json:/etc/rabbitmq/iip-definitions.json:ro
+      - ./security/local/rabbitmq:/tls:ro
+
+  schema-init:
+    image: iip-secure-app:local
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      DATABASE_TLS_CA: /trust/ca.pem
+    command: ["python", "-c", "import asyncio; from issue_intelligence_platform.db.database import initialize_schema; asyncio.run(initialize_schema())"]
+    volumes:
+      - ./security/local/ca.pem:/trust/ca.pem:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [backend]
+
+  app:
+    image: iip-secure-app:local
+    ports: !override ["127.0.0.1:18443:8000"]
+    command: ["uvicorn", "issue_intelligence_platform.main:app", "--host", "0.0.0.0", "--port", "8000", "--ssl-keyfile", "/tls/server.key", "--ssl-certfile", "/tls/server.pem"]
+    environment:
+      <<: *secure-client
+      DATABASE_URL: postgresql+asyncpg://iip_api:${DB_API_PASSWORD}@db:5432/${POSTGRES_DB}
+      RABBIT_URL: amqps://iip_publisher:${RABBIT_PUBLISHER_PASSWORD}@rabbitmq:5671/iip
+      API_AUTH_MODE: oidc
+      JWT_JWKS_FILE: /trust/jwks.json
+    volumes:
+      - ./security/local/app:/tls:ro
+      - ./security/local/ca.pem:/trust/ca.pem:ro
+      - ./security/local/jwks.json:/trust/jwks.json:ro
+    depends_on:
+      schema-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import ssl,urllib.request; urllib.request.urlopen('https://localhost:8000/readyz',context=ssl.create_default_context(cafile='/trust/ca.pem'),timeout=2)"]
+
+  worker:
+    image: iip-secure-app:local
+    build: !reset null
+    environment:
+      <<: *secure-client
+      DATABASE_URL: postgresql+asyncpg://iip_worker:${DB_WORKER_PASSWORD}@db:5432/${POSTGRES_DB}
+      RABBIT_URL: amqps://iip_worker:${RABBIT_WORKER_PASSWORD}@rabbitmq:5671/iip
+    volumes:
+      - ./security/local/ca.pem:/trust/ca.pem:ro
+    depends_on:
+      schema-init:
+        condition: service_completed_successfully
+
+  batch:
+    image: iip-secure-app:local
+    build: !reset null
+    environment:
+      <<: *secure-client
+      DATABASE_URL: postgresql+asyncpg://iip_api:${DB_API_PASSWORD}@db:5432/${POSTGRES_DB}
+      RABBIT_URL: amqps://iip_publisher:${RABBIT_PUBLISHER_PASSWORD}@rabbitmq:5671/iip
+    volumes:
+      - ./security/local/ca.pem:/trust/ca.pem:ro
+    depends_on:
+      schema-init:
+        condition: service_completed_successfully
+
+  mlflow:
+    ports: !reset []
+  minio:
+    ports: !reset []

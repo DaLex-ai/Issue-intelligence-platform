@@ -7,7 +7,12 @@ repos:
       - id: check-added-large-files
         args: ["--maxkb=1000"]
       - id: check-yaml
-        exclude: ^observability/qa\.compose\.yaml$
+        exclude: ^(observability/qa\.compose\.yaml|docker-compose\.secure\.yml)$
+      - id: check-yaml
+        alias: check-compose-yaml
+        name: check Compose YAML syntax
+        args: ["--unsafe"]
+        files: ^(observability/qa\.compose\.yaml|docker-compose\.secure\.yml)$
       - id: check-toml
       - id: check-merge-conflict
 

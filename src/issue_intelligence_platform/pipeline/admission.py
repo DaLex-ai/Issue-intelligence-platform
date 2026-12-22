@@ -16,6 +16,8 @@ async def submit(
     task_id: UUID,
     summary: str,
     description: str,
+    *,
+    owner: str | None = None,
 ) -> bool:
     """Return False if previously accepted; raise on overload / ambiguity.
 
@@ -24,7 +26,9 @@ async def submit(
     token prevents a late publisher from committing a newer batch admission.
     """
     try:
-        new_attempt = await store.stage(task_id, summary, description)
+        new_attempt = await store.stage(
+            task_id, summary, description, **({"owner": owner} if owner else {})
+        )
     except PublicationInProgress as exc:
         raise PublishUncertain("another admission is in progress") from exc
     if not new_attempt:

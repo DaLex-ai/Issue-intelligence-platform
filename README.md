@@ -598,4 +598,5 @@ Grafana доступна на http://127.0.0.1:3001. Настройки проф
 
 - [Semantic RAG, TOON, idempotency, tracing and verification](docs/NEW_FEATURES.md)
 - [Security assessment, deployment limits, and next updates](docs/SECURITY.md)
+- [Stage 2: OIDC, TLS, hybrid RAG, LLM limits and verification](docs/NEXT_FEATURES.md)
 - [Local benchmark results](results/new_features/)

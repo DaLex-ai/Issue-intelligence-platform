@@ -11,3 +11,5 @@ tests
 *.pyc
 
 .venv-rag/
+
+security/local/
