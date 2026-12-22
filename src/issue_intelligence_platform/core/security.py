@@ -8,6 +8,11 @@ from time import monotonic
 from starlette.responses import JSONResponse
 
 from issue_intelligence_platform.core.config import settings
+from issue_intelligence_platform.core.identity import (
+    AuthenticationError,
+    authenticate,
+    permitted,
+)
 
 logger = logging.getLogger("issue_intelligence.security")
 
@@ -36,7 +41,23 @@ class SecurityMiddleware:
                 scope, receive, send
             )
 
-        if protected and settings.api_key:
+        if protected and settings.api_auth_mode == "oidc":
+            try:
+                identity = await asyncio.to_thread(
+                    authenticate,
+                    headers.get(b"authorization", b""),
+                    issuer=settings.jwt_issuer,
+                    audience=settings.jwt_audience,
+                    jwks_file=settings.jwt_jwks_file,
+                )
+            except AuthenticationError:
+                return await reject(
+                    401, "Authentication required", {"WWW-Authenticate": "Bearer"}
+                )
+            if not permitted(identity, path, scope["method"]):
+                return await reject(403, "Insufficient permission")
+            scope.setdefault("state", {})["identity"] = identity
+        elif protected and settings.api_key:
             supplied = headers.get(b"x-api-key", b"")
             if not hmac.compare_digest(supplied, settings.api_key.encode()):
                 return await reject(401, "Authentication required")

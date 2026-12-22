@@ -27,6 +27,7 @@ from issue_intelligence_platform.incident_search import (
     load_incidents,
     search_incidents,
 )
+from issue_intelligence_platform.llm_gateway import LLMGateway
 from issue_intelligence_platform.rag_context import encode_context, prompt_version
 
 GATEWAY = "https://ftii.llm.actcognitive.org/v1"
@@ -180,6 +181,7 @@ class ScreenshotAgent:
         self.rag = rag
         self.context_format = context_format
         self.client = client
+        self.gateway = LLMGateway(client)
         self.screenshot = screenshot
         self.last_exchange: list[dict] = []
 
@@ -199,7 +201,7 @@ class ScreenshotAgent:
                 "iip.prompt_version", prompt_version(kwargs["messages"][0]["content"])
             )
             try:
-                result = self.client.chat.completions.create(**kwargs)
+                result = self.gateway.complete(**kwargs)
             except Exception as exc:
                 obs.fail(exc)
                 raise
@@ -228,7 +230,9 @@ class ScreenshotAgent:
             ],
             max_completion_tokens=500,
         )
-        raw = _text_reply(extracted)
+        raw = _first_message(extracted).content
+        if not raw or _first_message(extracted).tool_calls:
+            raise ValueError("Invalid screenshot evidence response")
         fenced = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", raw, flags=re.DOTALL)
         if fenced:
             raw = fenced.group(1)
@@ -244,7 +248,12 @@ class ScreenshotAgent:
             raise ValueError("Модель вернула некорректные признаки скриншота.") from exc
 
         with obs.span("rag.retrieve") as span:
-            span.set_attribute("rag.backend", "pgvector" if self.rag else "lexical")
+            span.set_attribute(
+                "rag.backend",
+                ("hybrid" if hasattr(self.rag, "reranker_id") else "pgvector")
+                if self.rag
+                else "lexical",
+            )
             matches = (
                 asyncio.run(self.rag.search(evidence, incidents))
                 if self.rag
@@ -272,6 +281,9 @@ class ScreenshotAgent:
             max_completion_tokens=1_000,
         )
         text = _text_reply(answer)
+        allowed_sources = {incident.id for incident in matches}
+        if set(re.findall(r"\bINC-[0-9]+\b", text)) - allowed_sources:
+            raise ValueError("LLM cited an incident outside retrieved evidence")
         source_ids = ", ".join(incident.id for incident in matches)
         return f"{text}\n\nНайденные источники: {source_ids}"
 
@@ -328,7 +340,11 @@ def show_result(result: str | Path) -> None:
     if isinstance(result, Path):
         print(f"Сохранён черновик баг-репорта: {result}")
     else:
-        print(result)
+        print(
+            "".join(
+                c for c in result if c in "\n\t" or (ord(c) >= 32 and ord(c) != 127)
+            )
+        )
 
 
 def main() -> int:
@@ -346,7 +362,7 @@ def main() -> int:
     )
     parser.add_argument("--context-format", choices=["json", "toon"], default="toon")
     parser.add_argument(
-        "--rag-backend", choices=["lexical", "vector"], default="lexical"
+        "--rag-backend", choices=["lexical", "vector", "hybrid"], default="lexical"
     )
     args = parser.parse_args()
 
@@ -361,13 +377,17 @@ def main() -> int:
             )
 
         with OpenAI(
-            base_url=GATEWAY, api_key=api_key, timeout=45, max_retries=2
+            base_url=GATEWAY, api_key=api_key, timeout=45, max_retries=0
         ) as client:
             rag = None
             if args.rag_backend == "vector":
                 from issue_intelligence_platform.vector_rag import VectorRAG
 
                 rag = VectorRAG.from_env()
+            elif args.rag_backend == "hybrid":
+                from issue_intelligence_platform.hybrid_rag import HybridRAG
+
+                rag = HybridRAG.from_env()
             obs.setup("screenshot-agent")
             agent = ScreenshotAgent(
                 client, screenshot, rag=rag, context_format=args.context_format

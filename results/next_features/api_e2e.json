@@ -1,0 +1,8 @@
+﻿{
+  "https": true,
+  "unauthenticated_denied": true,
+  "cross_owner_denied": true,
+  "task_status": "SUCCEEDED",
+  "prediction": "High",
+  "model_version": "1"
+}

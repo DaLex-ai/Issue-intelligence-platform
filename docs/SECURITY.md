@@ -1,5 +1,7 @@
 # Security assessment and threat model
 
+> Stage 2 update: see [NEXT_FEATURES.md](NEXT_FEATURES.md) for implemented identity, service TLS, authorization and current limitations.
+
 This is a defense-in-depth review of the local IIP repository, not a penetration-test certificate. The threat model covers untrusted API/AMQP messages, screenshot or catalog prompt injection, access to internal service ports, Docker log collection, credentials, and compromised dependencies. A malicious administrator or compromised host remains out of scope.
 
 | Finding / risk before | Implemented control | Remaining limitation |

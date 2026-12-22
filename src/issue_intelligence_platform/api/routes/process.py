@@ -57,7 +57,10 @@ async def create_task(payload: TaskCreate, request: Request):
         slots.get_nowait()
     except asyncio.QueueEmpty:
         return overloaded_response()
-    task_id = uuid5(NAMESPACE_URL, "iip:task:" + key) if key else uuid4()
+    identity = getattr(request.state, "identity", None)
+    owner = identity.owner if identity else None
+    scope = f"iip:task:{owner}:" if owner else "iip:task:"
+    task_id = uuid5(NAMESPACE_URL, scope + key) if key else uuid4()
     request.state.task_id = str(task_id)
     task_status = "PENDING"
     try:
@@ -69,12 +72,14 @@ async def create_task(payload: TaskCreate, request: Request):
                     task_id,
                     payload.summary,
                     payload.description,
+                    **({"owner": owner} if owner else {}),
                 ),
                 timeout=settings.api_operation_timeout_seconds,
             )
             if accepted is False:
                 existing = await asyncio.wait_for(
-                    store.get(task_id), timeout=settings.api_operation_timeout_seconds
+                    store.get(task_id, **({"owner": owner} if owner else {})),
+                    timeout=settings.api_operation_timeout_seconds,
                 )
                 if existing:
                     task_status = existing["status"]
@@ -114,10 +119,13 @@ async def create_task(payload: TaskCreate, request: Request):
 
 
 @router.get("/api/v1/tasks/{task_id}")
-async def get_task(task_id: UUID):
+async def get_task(task_id: UUID, request: Request):
+    identity = getattr(request.state, "identity", None)
+    owner = identity.owner if identity and "admin" not in identity.roles else None
     try:
         record = await asyncio.wait_for(
-            store.get(task_id), timeout=settings.api_operation_timeout_seconds
+            store.get(task_id, **({"owner": owner} if owner else {})),
+            timeout=settings.api_operation_timeout_seconds,
         )
     except (SQLAlchemyError, PostgresError, OSError, TimeoutError) as exc:
         raise HTTPException(

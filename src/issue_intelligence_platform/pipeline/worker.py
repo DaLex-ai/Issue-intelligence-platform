@@ -8,6 +8,7 @@ import asyncio
 import json
 import logging
 import signal
+import ssl
 import time
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import suppress
@@ -22,6 +23,7 @@ from faststream import AckPolicy
 from faststream.rabbit import RabbitBroker
 from faststream.rabbit.annotations import RabbitMessage
 from faststream.rabbit.schemas import Channel
+from faststream.security import BaseSecurity
 from opentelemetry.trace import SpanKind
 from pydantic import ValidationError
 
@@ -251,6 +253,11 @@ async def process_claim(payload, msg, current):
 
 broker = RabbitBroker(
     settings.rabbit_url,
+    security=BaseSecurity(
+        ssl_context=ssl.create_default_context(cafile=settings.rabbit_tls_ca)
+    )
+    if settings.rabbit_tls_ca
+    else None,
     graceful_timeout=settings.worker_graceful_timeout,
     logger=logging.getLogger("faststream.iip"),
     log_level=logging.DEBUG,

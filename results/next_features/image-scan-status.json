@@ -1,0 +1,9 @@
+{
+  "image": "iip-secure-app:local",
+  "scanner": "Trivy 0.68.2",
+  "db_download": "success",
+  "status": "incomplete",
+  "reason": "default five-minute timeout while analyzing image layers",
+  "findings": null,
+  "retry": "python security/scan_image.py iip-secure-app:local results/next_features/app-cves.json.gz"
+}

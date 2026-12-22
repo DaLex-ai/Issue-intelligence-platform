@@ -7,6 +7,7 @@ publish confirms because nack on x-overflow must be surfaced to API/batch.
 import asyncio
 import json
 import logging
+import ssl
 import time
 from uuid import UUID
 
@@ -78,12 +79,24 @@ class ConfirmingPublisher:
 
     async def start(self):
         try:
-            self.connection = await aio_pika.connect_robust(settings.rabbit_url)
+            self.connection = await aio_pika.connect_robust(
+                settings.rabbit_url,
+                **(
+                    {
+                        "ssl_context": ssl.create_default_context(
+                            cafile=settings.rabbit_tls_ca
+                        )
+                    }
+                    if settings.rabbit_tls_ca
+                    else {}
+                ),
+            )
             self.channel = await self.connection.channel(
                 publisher_confirms=True,
                 on_return_raises=True,
             )
-            await declare_topology(self.channel)
+            if settings.rabbit_declare_topology:
+                await declare_topology(self.channel)
         except BaseException:
             await self.close()
             raise
